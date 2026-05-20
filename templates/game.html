@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEPAGE</title>
+    <style type="text/css">
+        .thediv
+        {
+          width:300px;
+          margin: auto;
+          background-color:grey ;
+          text-align: centre;
+
+        }
+        table
+        {
+            margin: 5px;
+        }
+        .flash
+        {
+            width: 300px;
+            margin: auto;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="thediv">   
+    <form action="{{url_for('game')}}" method="post">
+        {{form.hidden_tag()}}
+        <h5 style="margin: 0%;padding:5px ;">{{jumble}}</h5>
+        <table>
+            
+            <tr><td>{{form.guess.label}}</td><td>{{form.guess}}</td></tr>
+            <tr><td>{{form.submit()}}</td></tr>
+        </table>
+    </form>
+</div>
+<div class="flash">
+    {% if form.guess.data %}
+        {% if form.guess.data != word %}
+            {{"WRONG GUESS"}}
+            {{chances}} chances left   
+
+        {% endif %}    
+    {% endif %}    
+</div>
+</body>
+</html>

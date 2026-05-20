@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+    <style type="text/css">
+        body {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 100vh;
+              text-align: center;  
+            }
+        .entry
+        {
+            border: 2px solid black;
+            border-radius: 6px;
+        }    
+        table
+        {
+            margin: 3px;
+        }
+    </style>
+</head>
+<body>
+  
+    <form action="{{url_for('home')}}" method="post">
+      <div class="entry">
+        <legend>
+            theform
+        </legend>
+        {{form.hidden_tag()}}
+        <table>
+            <tr><td>{{form.username.label}}</td><td>{{form.username()}}</td></tr>
+            <tr><td>{{form.email.label}}</td><td>{{form.email()}}</td></tr>
+            <tr><td>{{form.submit()}}</td></tr>
+
+        
+        </table>
+    </div>
+    </form>
+</body>
+</html>
